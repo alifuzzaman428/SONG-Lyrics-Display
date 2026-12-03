@@ -1,0 +1,53 @@
+#include <Arduino.h>
+#include <U8g2lib.h>
+#include <Wire.h>
+
+// ১.৩-ইঞ্চি OLED ডিসপ্লের জন্য SH1106 ড্রাইভার কনস্ট্রাক্টর
+U8G2_SH1106_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, /* reset=*/ U8X8_PIN_NONE);
+
+// ====================================================
+// image2cpp থেকে কপি করা ছবির কোডগুলো নিচে পেস্ট করুন
+// ====================================================
+const unsigned char img1[] PROGMEM = {
+  // ১ম ছবির হেক্স কোড এখানে বসান
+  0x00, 0x00 
+};
+
+const unsigned char img2[] PROGMEM = {
+  // ২য় ছবির হেক্স কোড এখানে বসান
+  0x00, 0x00 
+};
+
+const unsigned char img3[] PROGMEM = {
+  // ৩য় ছবির হেক্স কোড এখানে বসান
+  0x00, 0x00 
+};
+// এভাবে সবগুলো স্লাইড যোগ করুন...
+
+// সবগুলো স্লাইডের নাম লিস্টে রাখুন
+const unsigned char* slides[] = { img1, img2, img3 };
+
+// গানের তালের সাথে মিলিয়ে প্রতিটি স্লাইড কত সময় (মিলিসেকেন্ডে) দেখাবে তা লিখুন
+int slideDelays[] = { 1500, 2200, 2000 }; 
+
+int totalSlides = sizeof(slides) / sizeof(slides[0]);
+
+void setup() {
+  u8g2.begin();
+  
+  // শুরুতে "Lyrics started!" লেখা দেখাবে
+  u8g2.clearBuffer();
+  u8g2.setFont(u8g2_font_ncenB08_tr);
+  u8g2.drawStr(25, 35, "Lyrics started!");
+  u8g2.sendBuffer();
+  delay(2000);
+}
+
+void loop() {
+  for (int i = 0; i < totalSlides; i++) {
+    u8g2.clearBuffer();
+  u8g2.drawBitmap(0, 0, 16, 64, slides[i]);
+    u8g2.sendBuffer();
+    delay(slideDelays[i]); 
+  }
+}
